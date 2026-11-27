@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rbacreplay"
+version = "0.1.0"
+description = "Kubernetes audit-log detection that replays RBAC through time and checks itself against the API server's own decisions"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "rbacreplay contributors" }]
+keywords = ["kubernetes", "rbac", "audit-logs", "siem", "privilege-escalation"]
+dependencies = [
+  "pyyaml>=6.0",
+  "typer>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "hypothesis>=6.100",
+]
+
+[project.scripts]
+rbacreplay = "rbacreplay.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rbacreplay"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra -p no:cacheprovider"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".tmp", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
